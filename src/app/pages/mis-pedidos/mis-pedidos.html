@@ -1,0 +1,38 @@
+<app-navbar></app-navbar>
+
+<div class="pedidos-container">
+  <h1 class="titulo">Mis Pedidos</h1>
+
+  <div *ngIf="cargando" class="mensaje-info">Cargando pedidos...</div>
+  <div *ngIf="errorMsg" class="mensaje-error">{{ errorMsg }}</div>
+
+  <div *ngIf="!cargando && pedidos.length === 0 && !errorMsg" class="mensaje-info">
+    No tienes pedidos aún.
+  </div>
+
+  <div class="pedido-card" *ngFor="let pedido of pedidos">
+    <div class="pedido-header">
+      <span class="pedido-id">Pedido #{{ pedido.id }}</span>
+      <span class="pedido-estado" [ngClass]="claseEstado(pedido.estado)">
+        {{ etiquetaEstado(pedido.estado) }}
+      </span>
+    </div>
+
+    <div class="pedido-info">
+      <p><strong>Dirección:</strong> {{ pedido.direccion_entrega }}</p>
+      <p><strong>Total:</strong> S/ {{ pedido.total }}</p>
+      <p><strong>Fecha:</strong> {{ pedido.created_at | date:'dd/MM/yyyy HH:mm' }}</p>
+    </div>
+
+    <div class="pedido-detalles">
+      <p><strong>Productos:</strong></p>
+      <ul>
+        <li *ngFor="let d of pedido.detalles">
+          Producto #{{ d.producto }} — Cantidad: {{ d.cantidad }} — S/ {{ d.precio_unitario }}
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>
